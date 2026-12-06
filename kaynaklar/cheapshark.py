@@ -14,7 +14,12 @@ def _get(yol, **params):
 
 
 def oyun_id_bul(appid: int) -> str | None:
-    sonuc = _get("games", steamAppID=appid)
+    try:
+        sonuc = _get("games", steamAppID=appid)
+    except requests.HTTPError as e:
+        if e.response is not None and e.response.status_code == 404:
+            return None  # CheapShark bu oyunu tanımıyor (boş liste yerine 404 dönüyor)
+        raise
     return sonuc[0]["gameID"] if sonuc else None
 
 

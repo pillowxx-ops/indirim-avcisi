@@ -50,15 +50,23 @@ def istek_listesi_esitle(depo: Depo, k: dict) -> tuple[int, int]:
 
 def eksikleri_tamamla(depo: Depo, sinir: int = TOPLU_SINIR):
     """Adı veya CheapShark ID'si bilinmeyen oyunları tamamlar (her çalışmada biraz)."""
+    # Tek bir oyundaki hata diğerlerinin kontrolünü durdurmasın: sorunlu olan sonraki çalışmada tekrar denenir
     takipte = [str(a) for a in depo.tum_appidler()]
-    eksik_ad = [a for a in takipte if not depo.oyun_bilgi[a].get("ad")][:sinir]
-    for a in eksik_ad:
-        depo.oyun_bilgi[a]["ad"] = steam.oyun_adi(int(a))
-    eksik_cs = [a for a in takipte if depo.oyun_bilgi[a].get("cs_id") is None][:sinir]
-    for a in eksik_cs:
-        depo.oyun_bilgi[a]["cs_id"] = cheapshark.oyun_id_bul(int(a)) or ""  # "" = CheapShark'ta yok
+    for a in [a for a in takipte if not depo.oyun_bilgi[a].get("ad")][:sinir]:
+        try:
+            depo.oyun_bilgi[a]["ad"] = steam.oyun_adi(int(a))
+        except Exception:
+            log.warning("Oyun adı alınamadı: %s", a)
+    for a in [a for a in takipte if depo.oyun_bilgi[a].get("cs_id") is None][:sinir]:
+        try:
+            depo.oyun_bilgi[a]["cs_id"] = cheapshark.oyun_id_bul(int(a)) or ""  # "" = CheapShark'ta yok
+        except Exception:
+            log.warning("CheapShark ID alınamadı: %s", a)
     if not depo.durum["magazalar"]:
-        depo.durum["magazalar"] = cheapshark.magazalar()
+        try:
+            depo.durum["magazalar"] = cheapshark.magazalar()
+        except Exception:
+            log.warning("CheapShark mağaza listesi alınamadı")
 
 
 def fiyatlari_getir(depo: Depo, appidler: list[int]) -> tuple[dict, dict]:
