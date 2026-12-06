@@ -1,16 +1,26 @@
 """CheapShark API: 20+ PC oyun mağazasındaki en ucuz fiyat ve tüm zamanların en düşüğü.
 Fiyatlar ABD mağaza fiyatlarıdır (USD)."""
+import time
+
 import requests
 
 from ayar import HTTP_BASLIK
 
 API = "https://www.cheapshark.com/api/1.0"
+ARALIK = 0.4  # istekler arası bekleme (CheapShark ani istek yağmurunu 429 ile reddediyor)
 
 
 def _get(yol, **params):
-    r = requests.get(f"{API}/{yol}", params=params, headers=HTTP_BASLIK, timeout=25)
+    for deneme in range(4):
+        r = requests.get(f"{API}/{yol}", params=params, headers=HTTP_BASLIK, timeout=25)
+        if r.status_code == 429:  # "yavaşla": söylenen süre kadar (yoksa giderek artan) bekle
+            bekle = r.headers.get("Retry-After", "")
+            time.sleep(min(int(bekle) if bekle.isdigit() else 3 * (deneme + 1), 30))
+            continue
+        r.raise_for_status()
+        time.sleep(ARALIK)
+        return r.json()
     r.raise_for_status()
-    return r.json()
 
 
 def oyun_id_bul(appid: int) -> str | None:

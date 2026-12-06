@@ -60,8 +60,8 @@ def eksikleri_tamamla(depo: Depo, sinir: int = TOPLU_SINIR):
     for a in [a for a in takipte if depo.oyun_bilgi[a].get("cs_id") is None][:sinir]:
         try:
             depo.oyun_bilgi[a]["cs_id"] = cheapshark.oyun_id_bul(int(a)) or ""  # "" = CheapShark'ta yok
-        except Exception:
-            log.warning("CheapShark ID alınamadı: %s", a)
+        except Exception as e:
+            log.warning("CheapShark ID alınamadı: %s (%s)", a, e)
     if not depo.durum["magazalar"]:
         try:
             depo.durum["magazalar"] = cheapshark.magazalar()
