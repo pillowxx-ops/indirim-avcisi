@@ -1,11 +1,11 @@
 {
-  "telegram_offset": 911622798,
+  "telegram_offset": 911622799,
   "son_calisma": {
-    "fiyat": "2026-12-06T20:08:28+00:00",
+    "fiyat": "2026-12-06T20:21:38+00:00",
     "epic": "2026-12-06T20:08:29+00:00"
   },
   "hatalar": {
-    "fiyat": 0,
+    "fiyat": 1,
     "epic": 0
   },
   "epic_bildirilen": [
