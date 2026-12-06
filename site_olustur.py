@@ -58,7 +58,7 @@ SABLON = r"""<!doctype html>
   <div class="ozet" id="ozet"></div>
   <h2>🎁 Epic'te ücretsiz</h2>
   <div class="epic" id="epic"></div>
-  <h2>📋 Takip listesi</h2>
+  <h2>📋 Topluluğun takip ettiği oyunlar</h2>
   <div class="izgara" id="oyunlar"></div>
   <footer>Veriler: Steam, CheapShark, Epic Games Store. Kişisel hobi projesi.</footer>
 </main>
@@ -71,6 +71,7 @@ const kacis = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",
 
 const indirimde = VERI.oyunlar.filter(o => (o.steam_indirim || 0) > 0 || (o.cs_indirim || 0) > 0).length;
 $("ozet").innerHTML = [
+  ["Kullanıcı", VERI.kullanici],
   ["Takip edilen oyun", VERI.oyunlar.length],
   ["Şu an indirimde", indirimde],
   ["En düşük fiyatında", VERI.oyunlar.filter(o => o.dipte).length],
@@ -87,7 +88,7 @@ $("oyunlar").innerHTML = sirali.length ? sirali.map((o, i) => `
   <div class="oyun">
     <h3><a href="${kacis(o.link)}" target="_blank" rel="noopener" title="${kacis(o.ad)}">${kacis(o.ad)}</a></h3>
     <div><span class="fiyat">${usd(o.steam_fiyat)}</span>${o.steam_indirim ? `<span class="eski">${usd(o.steam_ilk)}</span>` : ""}</div>
-    <div>${o.steam_indirim ? `<span class="rozet indirim">-%${o.steam_indirim}</span>` : ""}${o.dipte ? `<span class="rozet dip">En düşük fiyat</span>` : ""}${o.hedef != null ? `<span class="rozet hedef">Hedef ${usd(o.hedef)}</span>` : ""}</div>
+    <div>${o.steam_indirim ? `<span class="rozet indirim">-%${o.steam_indirim}</span>` : ""}${o.dipte ? `<span class="rozet dip">En düşük fiyat</span>` : ""}<span class="rozet hedef">👥 ${o.takipci}</span></div>
     ${o.en_ucuz != null && (o.steam_fiyat == null || o.en_ucuz < o.steam_fiyat) ? `<div class="satir">En ucuz: ${kacis(o.magaza)} ${usd(o.en_ucuz)} (ABD)</div>` : ""}
     ${o.dip_fiyat != null ? `<div class="satir">Tüm zamanların en düşüğü (ABD): ${usd(o.dip_fiyat)}</div>` : ""}
     <div class="grafik"><canvas id="g${i}"></canvas></div>
@@ -116,14 +117,19 @@ sirali.forEach((o, i) => {
 
 
 def olustur(depo: Depo):
+    """Kişisel bilgi içermez: sadece takip edilen oyunlar ve kaç kişinin takip ettiği."""
+    takipci: dict[int, int] = {}
+    for _, k in depo.aktif_kullanicilar():
+        for o in k["oyunlar"]:
+            takipci[o["appid"]] = takipci.get(o["appid"], 0) + 1
     oyunlar = []
-    for o in depo.oyunlar:
-        gecmis = depo.gecmis.get(o["appid"], [])
+    for appid in sorted(takipci):
+        gecmis = depo.gecmis.get(appid, [])
         son = gecmis[-1] if gecmis else {}
         oyunlar.append({
-            "ad": o.get("ad") or str(o["appid"]),
-            "link": magaza_linki(o["appid"]),
-            "hedef": o.get("hedef"),
+            "ad": depo.oyun_adi(appid),
+            "link": magaza_linki(appid),
+            "takipci": takipci[appid],
             "steam_fiyat": son.get("steam_fiyat"),
             "steam_ilk": son.get("steam_ilk"),
             "steam_indirim": int(son["steam_indirim"]) if son.get("steam_indirim") else 0,
@@ -137,7 +143,8 @@ def olustur(depo: Depo):
     epic = [{"ad": e["ad"], "link": e["link"],
              "bitis": tr_tarih(datetime.fromisoformat(e["bitis"]))}
             for e in depo.durum.get("epic_simdi", [])]
-    veri = json.dumps({"oyunlar": oyunlar, "epic": epic}, ensure_ascii=False).replace("</", "<\\/")
+    veri = json.dumps({"oyunlar": oyunlar, "epic": epic, "kullanici": len(depo.aktif_kullanicilar())},
+                      ensure_ascii=False).replace("</", "<\\/")
     html = SABLON.replace("__VERI__", veri).replace("__GUNCELLEME__", tr_tarih(simdi()))
     DOCS.mkdir(parents=True, exist_ok=True)
     (DOCS / "index.html").write_text(html, encoding="utf-8")

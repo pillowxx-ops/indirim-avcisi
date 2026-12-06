@@ -50,9 +50,29 @@ YARDIM = """🎮 <b>İndirim Avcısı komutları</b>
 <b>/steam</b> profil-linkin – istek listeni otomatik takip et
    (<code>/steam kapat</code> ile kapatılır)
 <b>/epic</b> – şu an Epic'te ücretsiz olan oyunlar
+   (<code>/epic kapat</code> / <code>/epic ac</code> ile bildirimleri yönet)
 <b>/kontrol</b> – fiyatları hemen kontrol et
+<b>/verilerimisil</b> – tüm verilerini kalıcı olarak sil
 
 ℹ️ Komutlar en geç ~15 dakika içinde işlenir (bulut sürekli açık değil)."""
+
+YONETICI_YARDIM = """
+
+👑 <b>Yönetici</b>
+<b>/istatistik</b> – kullanıcılar ve ID'leri
+<b>/engelle</b> ID · <b>/engelkaldir</b> ID
+<b>/duyuru</b> mesaj – herkese mesaj gönder"""
+
+HOSGELDIN = """👋 <b>İndirim Avcısı'na hoş geldin!</b>
+
+Takip ettiğin oyunlar indirime girince, tüm zamanların en düşük fiyatına inince ya da
+Epic'te ücretsiz oyun çıkınca sana haber veririm.
+
+🔒 <b>Gizlilik:</b> Takip listen ve Steam bağlantın şifrelenerek saklanır. Fiyat geçmişi
+(kimin takip ettiği bilgisi olmadan) herkese açıktır. İstediğin an /verilerimisil
+ile tüm verini silebilirsin.
+
+""" + YARDIM
 
 
 def epic_mesaji(simdi: list[dict], yakinda: list[dict], baslik="🎁 <b>Epic'te ücretsiz oyun!</b>") -> str:

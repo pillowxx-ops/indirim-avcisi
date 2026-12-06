@@ -38,9 +38,10 @@ def gorev_calistir(depo: Depo, gorev: str, islev):
         log.exception("%s görevi başarısız", gorev)
         sayi = depo.durum["hatalar"].get(gorev, 0) + 1
         depo.durum["hatalar"][gorev] = sayi
-        if sayi == HATA_ESIGI:
-            telegram.gonder(f"⚠️ '{gorev}' kontrolü üst üste {sayi} kez başarısız oldu. "
-                            "Kaynak geçici olarak erişilemez olabilir; düzelince sessizce devam edeceğim.")
+        if sayi == HATA_ESIGI and telegram.yonetici_id():
+            kontrol.ilet(depo, telegram.yonetici_id(),
+                         f"⚠️ '{gorev}' kontrolü üst üste {sayi} kez başarısız oldu. "
+                         "Kaynak geçici olarak erişilemez olabilir; düzelince sessizce devam edeceğim.")
     finally:
         depo.durum["son_calisma"][gorev] = simdi().isoformat(timespec="seconds")
 

@@ -2,8 +2,9 @@
 
 1) .env dosyasına TELEGRAM_TOKEN=... satırını yaz (bu dosya GitHub'a GÖNDERİLMEZ)
 2) Telegram'da botuna herhangi bir mesaj at (ör. "merhaba")
-3) .venv\\Scripts\\python.exe kurulum.py telegram   -> sohbet ID'ni bulur, test mesajı yollar
-4) .venv\\Scripts\\python.exe kurulum.py github     -> token ve ID'yi GitHub Secrets'a kaydeder
+3) .venv\\Scripts\\python.exe kurulum.py telegram   -> sohbet ID'ni bulur (yönetici), test mesajı yollar
+4) .venv\\Scripts\\python.exe kurulum.py anahtar    -> kullanıcı verisini şifreleyecek anahtarı üretir
+5) .venv\\Scripts\\python.exe kurulum.py github     -> hepsini GitHub Secrets'a kaydeder
 """
 import os
 import subprocess
@@ -45,11 +46,21 @@ def telegram_kur():
     print(f"Sohbet bulundu ({sohbet.get('first_name', '')}). Telegram'a test mesajı gönderildi.")
 
 
+def anahtar_kur():
+    """Kullanıcı verisini şifreleyecek anahtarı üretir. BU ANAHTAR KAYBOLURSA VERİ AÇILAMAZ."""
+    if os.environ.get("VERI_ANAHTARI"):
+        print("Şifreleme anahtarı zaten var (.env içinde), yenisi üretilmedi.")
+        return
+    from cryptography.fernet import Fernet
+    env_yaz("VERI_ANAHTARI", Fernet.generate_key().decode())
+    print(f"Şifreleme anahtarı üretildi ve {ENV} dosyasına kaydedildi. Bu dosyayı yedekle!")
+
+
 def github_kur():
-    for anahtar in ("TELEGRAM_TOKEN", "TELEGRAM_CHAT_ID"):
+    for anahtar in ("TELEGRAM_TOKEN", "TELEGRAM_CHAT_ID", "VERI_ANAHTARI"):
         deger = os.environ.get(anahtar)
         if not deger:
-            sys.exit(f"{anahtar} yok. Önce: python kurulum.py telegram")
+            sys.exit(f"{anahtar} yok. Önce: python kurulum.py telegram / anahtar")
         # Değer komut satırında değil stdin üzerinden verilir (geçmişte görünmesin)
         subprocess.run(["gh", "secret", "set", anahtar], input=deger, text=True, check=True, cwd=KOK)
         print(f"{anahtar} GitHub Secrets'a kaydedildi.")
@@ -59,6 +70,8 @@ if __name__ == "__main__":
     adim = sys.argv[1] if len(sys.argv) > 1 else ""
     if adim == "telegram":
         telegram_kur()
+    elif adim == "anahtar":
+        anahtar_kur()
     elif adim == "github":
         github_kur()
     else:

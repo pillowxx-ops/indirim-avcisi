@@ -11,7 +11,17 @@ Telegram'dan haber veren, tamamen bulutta (GitHub Actions) çalışan kişisel b
 - **Bildirim kuralları:** hedef fiyat · indirim oranı eşiği · tüm zamanların en düşüğü
   (aynı indirim için tekrar mesaj atmaz)
 - **Telegram'dan yönetim:** `/ekle`, `/liste`, `/sil`, `/hedef`, `/oran`, `/grafik`, `/steam`, `/epic`
-- **Web sayfası:** GitHub Pages'te grafikli özet (`docs/index.html`)
+- **Çok kullanıcılı:** herkes kendi listesini tutar; yönetici `/istatistik`, `/engelle`, `/duyuru`
+- **Web sayfası:** GitHub Pages'te grafikli özet (`docs/index.html`), kişisel bilgi içermez
+
+## Gizlilik ve güvenlik (KVKK)
+Depo herkese açık olduğu için kişisel veriler (Telegram ID'leri, takip listeleri, Steam profilleri)
+`veri/kullanicilar.enc` dosyasında **Fernet (AES-128 + HMAC)** ile şifrelenir. Anahtar GitHub
+Secrets'ta durur. Açıkta kalan fiyat geçmişi ve oyun listesi kimin takip ettiği bilgisini içermez.
+Kullanıcılar `/verilerimisil` ile tüm verilerini silebilir.
+
+Kötüye kullanıma karşı sınırlar: kişi başı 50 elle eklenen + 200 istek listesi oyunu,
+en fazla 200 kullanıcı, tek seferde kişi başı 10 komut. Gruplardan gelen mesajlar yok sayılır.
 
 ## Mimari
 ```
