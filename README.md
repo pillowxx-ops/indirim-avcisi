@@ -1,0 +1,49 @@
+# 🎮 İndirim Avcısı
+
+Steam istek listemdeki ve takip ettiğim oyunların fiyatlarını izleyen, indirim olunca
+Telegram'dan haber veren, tamamen bulutta (GitHub Actions) çalışan kişisel bir karar destek sistemi.
+
+## Ne yapar?
+- **Steam** (Türkiye fiyatları): takip listesi ve istek listesi otomatik eşitleme
+- **CheapShark**: 20'den fazla PC mağazasında (GOG, Humble, Fanatical…) en ucuz fiyat ve
+  tüm zamanların en düşük fiyatı
+- **Epic Games Store**: haftalık ücretsiz oyunlar
+- **Bildirim kuralları:** hedef fiyat · indirim oranı eşiği · tüm zamanların en düşüğü
+  (aynı indirim için tekrar mesaj atmaz)
+- **Telegram'dan yönetim:** `/ekle`, `/liste`, `/sil`, `/hedef`, `/oran`, `/grafik`, `/steam`, `/epic`
+- **Web sayfası:** GitHub Pages'te grafikli özet (`docs/index.html`)
+
+## Mimari
+```
+         GitHub Actions (15 dakikada bir)
+                     │
+                     ▼
+ Telegram ──► komutlar.py ──► depo.py ◄── kontrol.py ◄── kaynaklar/ (steam, cheapshark, epic)
+ (komutlar)                (veri/*.json,       │
+                            fiyatlar.csv)      ▼
+                                │         kurallar.py ──► Telegram bildirimi
+                                ▼
+                       site_olustur.py ──► docs/index.html (GitHub Pages)
+```
+
+| Dosya | Görevi |
+|---|---|
+| `main.py` | Giriş noktası; zamanı gelen görevleri çalıştırır |
+| `komutlar.py` | Telegram komutları (sadece sahibin mesajları işlenir) |
+| `kontrol.py` | İstek listesi eşitleme, fiyat ve Epic kontrolleri |
+| `kurallar.py` | Bildirim kuralları ve tekrar bildirim engeli |
+| `depo.py` | Takip listesi, durum ve fiyat geçmişi (Git'te saklanır) |
+| `grafik.py` | Telegram'a gönderilen fiyat grafiği |
+| `site_olustur.py` | GitHub Pages sayfası |
+| `kurulum.py` | Telegram ve GitHub Secrets kurulum yardımcısı |
+
+## Neden sadece resmi API'ler?
+İlk planda Trendyol/Hepsiburada ürünleri de vardı. Bu siteler otomatik erişimi engelliyor;
+engeli aşmak kullanım koşullarına aykırı olacağı ve sürekli bozulacağı için kapsam dışı bırakıldı.
+Tüm veri kaynakları herkese açık, resmi API'lerdir.
+
+## Yerel test
+```
+.venv\Scripts\python.exe tests\test_hepsi.py           # çevrimdışı testler
+.venv\Scripts\python.exe tests\test_hepsi.py --canli   # gerçek API'lerle uçtan uca test
+```
