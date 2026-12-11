@@ -1,23 +1,24 @@
 {
   "telegram_offset": 911622799,
   "son_calisma": {
-    "fiyat": "2026-12-10T10:23:39+00:00",
-    "epic": "2026-12-10T10:23:40+00:00"
+    "fiyat": "2026-12-11T03:43:06+00:00",
+    "epic": "2026-12-11T03:43:07+00:00"
   },
   "hatalar": {
     "fiyat": 0,
     "epic": 0
   },
   "epic_bildirilen": [
-    "72bd05148adb4e2cacb8b2efaa4c0297|2026-12-10T16:00:00+00:00"
+    "72bd05148adb4e2cacb8b2efaa4c0297|2026-12-10T16:00:00+00:00",
+    "641526672f1141f68b0c0d2ae293e523|2026-12-17T16:00:00+00:00"
   ],
   "epic_simdi": [
     {
-      "id": "72bd05148adb4e2cacb8b2efaa4c0297",
-      "ad": "Strange Antiquities",
-      "link": "https://store.epicgames.com/tr/p/strange-antiquities-e37660",
-      "baslangic": "2026-12-03T16:00:00+00:00",
-      "bitis": "2026-12-10T16:00:00+00:00"
+      "id": "641526672f1141f68b0c0d2ae293e523",
+      "ad": "Skull and Bones Deluxe Edition",
+      "link": "https://store.epicgames.com/tr/p/skull-and-bones--deluxe-edition",
+      "baslangic": "2026-12-10T16:00:00+00:00",
+      "bitis": "2026-12-17T16:00:00+00:00"
     }
   ],
   "epic_yakinda": [],
@@ -58,5 +59,5 @@
     "34": "Noctre",
     "35": "DreamGame"
   },
-  "epic_son": "2026-12-10T10:23:40+00:00"
+  "epic_son": "2026-12-11T03:43:07+00:00"
 }
