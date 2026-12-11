@@ -25,7 +25,7 @@ en fazla 200 kullanıcı, tek seferde kişi başı 10 komut. Gruplardan gelen me
 
 ## Mimari
 ```
-         GitHub Actions (15 dakikada bir)
+         GitHub Actions (zamanlayıcı / dış tetik)
                      │
                      ▼
  Telegram ──► komutlar.py ──► depo.py ◄── kontrol.py ◄── kaynaklar/ (steam, cheapshark, epic)
@@ -51,6 +51,21 @@ en fazla 200 kullanıcı, tek seferde kişi başı 10 komut. Gruplardan gelen me
 İlk planda Trendyol/Hepsiburada ürünleri de vardı. Bu siteler otomatik erişimi engelliyor;
 engeli aşmak kullanım koşullarına aykırı olacağı ve sürekli bozulacağı için kapsam dışı bırakıldı.
 Tüm veri kaynakları herkese açık, resmi API'lerdir.
+
+## Düzenli çalıştırma
+Workflow'daki zamanlayıcı 15 dakikaya ayarlı, ancak GitHub zamanlanmış çalışmaları garanti etmez;
+pratikte aralar saatlerce uzayabiliyor. Düzenli çalışması için bir dış zamanlayıcı (ör.
+[cron-job.org](https://cron-job.org)) workflow'u tetiklemelidir:
+
+1. GitHub > Settings > Developer settings > **Fine-grained tokens**: yalnızca bu depoya erişen,
+   tek izni **Actions: Read and write** olan bir token oluştur.
+2. Zamanlayıcıda 15 dakikada bir çalışan bir iş tanımla:
+   - URL: `https://api.github.com/repos/<kullanıcı>/indirim-avcisi/actions/workflows/kontrol.yml/dispatches`
+   - Yöntem: `POST`, gövde: `{"ref":"main"}`
+   - Başlıklar: `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`
+3. Actions sekmesinde `workflow_dispatch` çalışmalarının geldiğini kontrol et.
+
+Token'ı depoya yazma. Süresi dolunca yenilemen gerekir.
 
 ## Yerel test
 ```
