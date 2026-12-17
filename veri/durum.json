@@ -1,8 +1,8 @@
 {
   "telegram_offset": 911622799,
   "son_calisma": {
-    "fiyat": "2026-12-17T14:37:43+00:00",
-    "epic": "2026-12-17T14:37:44+00:00"
+    "fiyat": "2026-12-17T19:20:39+00:00",
+    "epic": "2026-12-17T19:20:41+00:00"
   },
   "hatalar": {
     "fiyat": 0,
@@ -10,15 +10,16 @@
   },
   "epic_bildirilen": [
     "72bd05148adb4e2cacb8b2efaa4c0297|2026-12-10T16:00:00+00:00",
-    "641526672f1141f68b0c0d2ae293e523|2026-12-17T16:00:00+00:00"
+    "641526672f1141f68b0c0d2ae293e523|2026-12-17T16:00:00+00:00",
+    "b5d4165634b946f2a40e5162a7b6288f|2026-12-18T16:00:00+00:00"
   ],
   "epic_simdi": [
     {
-      "id": "641526672f1141f68b0c0d2ae293e523",
-      "ad": "Skull and Bones Deluxe Edition",
-      "link": "https://store.epicgames.com/tr/p/skull-and-bones--deluxe-edition",
-      "baslangic": "2026-12-10T16:00:00+00:00",
-      "bitis": "2026-12-17T16:00:00+00:00"
+      "id": "b5d4165634b946f2a40e5162a7b6288f",
+      "ad": "My Time at Sandrock",
+      "link": "https://store.epicgames.com/tr/p/my-time-at-sandrock",
+      "baslangic": "2026-12-17T16:00:00+00:00",
+      "bitis": "2026-12-18T16:00:00+00:00"
     }
   ],
   "epic_yakinda": [],
@@ -59,5 +60,5 @@
     "34": "Noctre",
     "35": "DreamGame"
   },
-  "epic_son": "2026-12-17T14:37:44+00:00"
+  "epic_son": "2026-12-17T19:20:41+00:00"
 }
