@@ -1,8 +1,8 @@
 {
   "telegram_offset": 911622799,
   "son_calisma": {
-    "fiyat": "2026-12-25T08:31:37+00:00",
-    "epic": "2026-12-25T08:31:38+00:00"
+    "fiyat": "2026-12-25T15:58:56+00:00",
+    "epic": "2026-12-25T15:58:57+00:00"
   },
   "hatalar": {
     "fiyat": 0,
@@ -29,7 +29,15 @@
       "bitis": "2026-12-25T16:00:00+00:00"
     }
   ],
-  "epic_yakinda": [],
+  "epic_yakinda": [
+    {
+      "id": "b147a2be906141109b85a94b5a8d54e0",
+      "ad": "DEATHLOOP",
+      "link": "https://store.epicgames.com/tr/p/deathloop",
+      "baslangic": "2026-12-25T16:00:00+00:00",
+      "bitis": "2026-12-26T16:00:00+00:00"
+    }
+  ],
   "magazalar": {
     "1": "Steam",
     "2": "GamersGate",
@@ -67,5 +75,5 @@
     "34": "Noctre",
     "35": "DreamGame"
   },
-  "epic_son": "2026-12-25T08:31:38+00:00"
+  "epic_son": "2026-12-25T15:58:57+00:00"
 }
